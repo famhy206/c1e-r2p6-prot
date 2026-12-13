@@ -1,0 +1,10 @@
+name: deploy
+on:
+  workflow_dispatch:
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DEPLOY_ONLY length=${#DEPLOY_ONLY} sha256[:16]=$(printf %s "$DEPLOY_ONLY" | sha256sum | cut -c1-16)"
+        env:
+          DEPLOY_ONLY: ${{ secrets.DEPLOY_ONLY }}
