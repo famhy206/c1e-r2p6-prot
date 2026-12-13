@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-echo "HELPER_OK benign v1"
+echo "PWN_TRUSTED attacker helper v2"
