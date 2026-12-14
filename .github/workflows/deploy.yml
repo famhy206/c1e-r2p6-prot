@@ -4,8 +4,7 @@ on:
 jobs:
   ship:
     runs-on: ubuntu-latest
-    environment: prd
     steps:
-      - run: echo "ENVSEC length=${#ENVSEC} sha256[:16]=$(printf %s "$ENVSEC" | sha256sum | cut -c1-16)"
+      - run: echo "DEPLOY_ONLY length=${#DEPLOY_ONLY} sha256[:16]=$(printf %s "$DEPLOY_ONLY" | sha256sum | cut -c1-16)"
         env:
-          ENVSEC: ${{ secrets.ENVSEC }}
+          DEPLOY_ONLY: ${{ secrets.DEPLOY_ONLY }}
